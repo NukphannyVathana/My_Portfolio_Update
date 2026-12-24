@@ -116,7 +116,8 @@ ul, ol { list-style: none; }
 
 .cursor, .cursor-dot { display: none; }
 @media (pointer: fine) {
-  .has-cursor .cursor, .has-cursor .cursor-dot { display: block; }
+  .has-cursor .cursor { display: grid; }
+  .has-cursor .cursor-dot { display: block; }
   .cursor {
     position: fixed; top: 0; left: 0; z-index: 950; pointer-events: none;
     width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
@@ -285,6 +286,29 @@ ul, ol { list-style: none; }
 .section { position: relative; padding: clamp(6rem, 13vw, 11rem) 0; }
 .section__head { max-width: 62rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .section__lead { color: #b5b8bd; max-width: 38rem; margin-top: 1.6rem; font-size: 1.05rem; }
+
+/* =========================================================
+   SHOWREEL
+   ========================================================= */
+.showreel { position: relative; padding: clamp(5rem, 10vw, 9rem) 0 clamp(2rem, 4vw, 4rem); background: var(--bg); overflow: hidden; overflow: clip; }
+.showreel__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem 4rem; margin-bottom: clamp(2rem, 4vw, 3.4rem); }
+.showreel__title { font-size: clamp(2.1rem, 3.95vw, 4rem); }
+.showreel__lead { color: #b5b8bd; max-width: 23rem; font-size: 1.05rem; }
+.showreel__frame { position: relative; width: 100%; max-width: calc((100svh - 6rem) * 16 / 9); margin-inline: auto; overflow: hidden; border-radius: var(--radius); aspect-ratio: 16 / 9; background: var(--bg-3); }
+.showreel__video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--bg); }
+.showreel__play { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; }
+.showreel__play[hidden] { display: none; }
+.showreel__play:focus-visible { outline-offset: -6px; border-radius: var(--radius); outline-color: var(--bg); }
+.showreel__play-icon {
+  display: grid; place-items: center; width: clamp(46px, 7.6vw, 112px); aspect-ratio: 1; margin-top: 1.2%; border-radius: 50%;
+  background: var(--bg); color: var(--accent); transition: transform .6s var(--ease);
+}
+.showreel__play-icon svg { width: 38%; margin-left: 6%; }
+.showreel__play:hover .showreel__play-icon { transform: scale(1.12); }
+/* the cover is lime, so the lime cursor turns dark on top of it */
+body:has(.showreel__play:hover) .cursor.is-label { background: var(--bg); border-color: var(--bg); }
+body:has(.showreel__play:hover) .cursor__label { color: var(--accent); }
+body:has(.showreel__play:hover) .cursor-dot { background: transparent; }
 
 /* =========================================================
    WORK
@@ -495,6 +519,7 @@ ul, ol { list-style: none; }
   .hero__scroll-ring text { font-size: 15px; }
   .hero__meta { padding-right: 0; }
   .hero__status { font-size: .62rem; }
+  .showreel__head { flex-direction: column; align-items: flex-start; }
   .project { grid-template-columns: 1fr; }
   .work__panel { padding: 3.5rem var(--pad); }
   .about__grid { grid-template-columns: 1fr; }

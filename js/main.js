@@ -341,6 +341,50 @@
   if (!reduceMotion) roleScramble();
 
   /* ---------------------------------------------------------
+     Showreel: cover + play button, nothing downloads until play
+     (without JS the video simply keeps its native controls)
+     --------------------------------------------------------- */
+  function showreel() {
+    const video = $('#showreel-video');
+    const play = $('#showreel-play');
+
+    const reset = () => {
+      video.controls = false;
+      play.hidden = false;
+    };
+    reset();
+
+    play.addEventListener('click', () => {
+      play.hidden = true;
+      video.controls = true;
+      video.focus({ preventScroll: true });
+      /* bring the whole picture into view (its centre does not move while it scales) */
+      const box = video.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > innerHeight) {
+        const y = scrollY + box.top + box.height / 2 - innerHeight / 2;
+        if (lenis) lenis.scrollTo(y, { duration: 1 });
+        else window.scrollTo(0, y);
+      }
+      video.play().catch((err) => {
+        if (err.name !== 'AbortError') console.error('Showreel could not start:', err);
+      });
+    });
+    video.addEventListener('ended', () => {
+      if (document.fullscreenElement === video) document.exitFullscreen();
+      const hadFocus = document.activeElement === video;
+      video.load(); // back to the cover
+      reset();
+      if (hadFocus) play.focus({ preventScroll: true });
+    });
+
+    /* never keep playing sound after the visitor has scrolled away */
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !video.paused && document.fullscreenElement !== video) video.pause();
+    }, { threshold: 0.15 }).observe(video);
+  }
+  showreel();
+
+  /* ---------------------------------------------------------
      No GSAP (CDN blocked) or reduced motion → static site
      --------------------------------------------------------- */
   if (!motion) {
@@ -540,6 +584,12 @@
       autoAlpha: 0, x: -30, duration: 1, ease: 'expo.out',
       scrollTrigger: { trigger: el, start: 'top 90%', once: true },
     });
+  });
+
+  /* --- showreel grows to full width as it scrolls in --- */
+  gsap.fromTo('#showreel-frame', { scale: 0.84 }, {
+    scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '#showreel-frame', start: 'top bottom', end: 'center center', scrub: true },
   });
 
   /* --- 01 WORK: pinned horizontal scroll (desktop) / stacked reveals (mobile) --- */

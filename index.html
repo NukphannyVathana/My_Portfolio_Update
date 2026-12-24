@@ -58,7 +58,7 @@
       <a href="#people" data-nav="people"><span>04</span>References</a>
       <a href="#contact" data-nav="contact"><span>05</span>Contact</a>
     </nav>
-    <a class="nav__cv btn btn--ghost magnetic" href="assets/docs/CV.pdf" download>CV.PDF ↓</a>
+    <a class="nav__cv btn btn--ghost magnetic" href="assets/docs/CV.pdf" download="Nukphanny_Vathana_Web_Developer_Intern.pdf">CV.PDF ↓</a>
     <button class="nav__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
       <span></span><span></span>
     </button>
@@ -74,7 +74,7 @@
     </nav>
     <div class="menu__foot mono">
       <a href="mailto:nukphannyvathana@gmail.com">nukphannyvathana@gmail.com</a>
-      <a href="assets/docs/CV.pdf" download>Download CV ↓</a>
+      <a href="assets/docs/CV.pdf" download="Nukphanny_Vathana_Web_Developer_Intern.pdf">Download CV ↓</a>
     </div>
   </div>
 
@@ -109,7 +109,7 @@
 
         <div class="hero__actions" data-hero="fade">
           <a href="#work" class="btn btn--primary magnetic"><span>Explore Selected Work</span><i>→</i></a>
-          <a href="assets/docs/CV.pdf" class="btn btn--ghost magnetic" download><span>Download CV (.PDF)</span><i>↓</i></a>
+          <a href="assets/docs/CV.pdf" class="btn btn--ghost magnetic" download="Nukphanny_Vathana_Web_Developer_Intern.pdf"><span>Download CV (.PDF)</span><i>↓</i></a>
           <a href="#contact" class="btn btn--link"><span>Direct Inquiries</span></a>
         </div>
 
@@ -142,6 +142,31 @@
         </div>
       </div>
     </div>
+
+    <!-- ============ SHOWREEL ============ -->
+    <section class="showreel" id="showreel" aria-labelledby="showreel-title">
+      <div class="container">
+        <header class="showreel__head">
+          <div>
+            <p class="chapter mono">Showreel — 55 seconds</p>
+            <h2 class="display showreel__title" id="showreel-title" data-split-reveal>My work, in motion.</h2>
+          </div>
+          <p class="showreel__lead" data-reveal>My projects, my design work and the path so far, in one short film. Best with the sound on.</p>
+        </header>
+
+        <div class="showreel__frame" id="showreel-frame">
+          <video class="showreel__video" id="showreel-video" controls playsinline preload="none"
+                 poster="assets/images/showreel-poster.jpg" width="1920" height="1080" aria-describedby="showreel-desc">
+            <source src="assets/video/showreel-720.mp4" type="video/mp4" media="(max-width: 899px)" />
+            <source src="assets/video/showreel.mp4" type="video/mp4" />
+          </video>
+          <button class="showreel__play" id="showreel-play" type="button" data-cursor="Play" aria-label="Play the showreel with sound, 55 seconds" hidden>
+            <span class="showreel__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" /></svg></span>
+          </button>
+        </div>
+        <p class="sr-only" id="showreel-desc">Music and sound effects only, no speech. The film shows the Ros Ek ordering site, the Digital CV, a poster and logo design, a timeline from 2019 to 2026, and contact details that are also listed at the end of this page.</p>
+      </div>
+    </section>
 
     <!-- ============ 01 WORK ============ -->
     <section class="work" id="work" data-section="work">
@@ -487,7 +512,7 @@
           </div>
           <div>
             <p class="mono">Documents & system</p>
-            <a href="assets/docs/CV.pdf" download>Download Official CV (.PDF) ↓</a>
+            <a href="assets/docs/CV.pdf" download="Nukphanny_Vathana_Web_Developer_Intern.pdf">Download Official CV (.PDF) ↓</a>
             <button type="button" id="replay-intro">Replay Intro Sequence ↺</button>
             <a href="https://github.com/nukphannyvathana" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
